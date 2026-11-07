@@ -1106,7 +1106,10 @@ def follow_records(ids):
     # (QUST 000179F3 DialogueConcordArea, aliases 2-15, read 2026-09-27).
     q = m.field('EDID', m.zstring(FOLLOW_QUEST_EDID))
     q += m.field('VMAD', m.vmad_scripts([(FOLLOW_SCRIPT, ())]))
-    q += m.field('DNAM', bytes.fromhex('110064670000000000000000'))
+    # O-62: priority 110, not 100 -- an alias package of a quest at the SAME priority
+    # (Idle Life's chatters, 100) could keep a settler sandboxing under ours. Nothing
+    # in Ivy's load order carries alias packages above 100 (scanned 2026-11-07).
+    q += m.field('DNAM', bytes.fromhex('11006e670000000000000000'))
     q += m.field('NEXT', b'')
     q += m.field('ANAM', struct.pack('<I', 1))
     q += m.field('ALST', struct.pack('<I', 0))

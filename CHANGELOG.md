@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 (2026-11-07)
+
+- Fixed: someone who agreed to follow you, settlers especially, could stay put and keep doing what
+  they were doing. Overture's follow now wins over other mods' chats and sandboxing.
+
 ## 0.2.1 (2026-11-03)
 
 - Fixed: after a long scene with Ivy, the screen could stay black and the controls locked. If her

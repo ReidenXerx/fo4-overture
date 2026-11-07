@@ -990,3 +990,21 @@ good; mid-scene Ivy spoke her phase-3 closing lines. He had longer meters, so th
   did not hold".
 - **Open:** whether Scene.Pause holds a running timer action is not measured. The logs from his next
   run say which of the two happened.
+
+## O-62 - A follower who never follows: the follow alias outranks same-priority chats (fix, 2026-11-07)
+
+Player kaisercomplete (Ivy Rev 28, no added mods, through Watcher): settlers asked to follow somewhere
+quieter "carry on with what they are doing", and the Overture choice is gone afterwards.
+- **The missing choice is by design:** a "not here" stamps their day about an hour ahead (the R prompt
+  needs NEXT_DAY <= GameDaysPassed), and a follow that never moves ends only after two game hours or a
+  run-off (more than about 20 m for 10 s).
+- **The likely cause:** the follow quest's alias package (vanilla FollowPlayer 0002A105) ran at quest
+  priority 100. Idle Life's IL_Chatters (100, start-enabled) carries alias packages too, chats only in
+  workshop settlements, and its Busy() does not skip an Overture follower. Two alias packages at the same
+  priority have no measured order. A scan of every active plugin in Ivy's load order (alias packages,
+  ALPC, by quest priority) found nothing above 100; the other ties are 3DNPC's own named-NPC quests.
+- **Fix:** the follow quest runs at priority 110 (DNAM byte 2). The rebuilt ESP differs from 0.2.1 by
+  that one byte. The quest holds only the follow alias and its Say lines, so nothing else moves.
+- **Open:** his Papyrus log ("Overture follow: <id> follows (...)" and its "stops following" line) says
+  whether this was the cause. Idle Life's Busy() could also skip someone whose OvertureFollowing
+  (Overture.esp 0x943) is 1; that is General-mods' call.
