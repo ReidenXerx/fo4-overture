@@ -146,6 +146,10 @@ FOLLOW_NPC_INFO = 0x01000958       # + kind * 8 + persona * 2 + version, to 0x97
 FOLLOW_TOPIC_OFFSET = 0x30         # a line's topic is its INFO + this (Rapport's make_dialogue rule)
 FOLLOW_KINDS = ('agree', 'decline', 'too_far', 'give_up', 'arrival')   # Overture:Follow's KIND_*
 VANILLA_FOLLOW_PLAYER_PACKAGE = 0x0002A105
+# O-63: the alias's package, a type-18 package on that TEMPLATE (follow_package).
+FOLLOW_PACKAGE = 0x0100094F
+FOLLOW_PACKAGE_EDID = 'OvertureFollowPlayer'
+FOLLOW_PACKAGE_SOURCE = 'MinRecruit02CaptiveFollowPlayer-0009C8EA.fields'   # tools/data, AE Fallout4.esm
 # OvertureCompanionMoment. 0: not ours to open (C6 -- no adapter vouches, their own
 # scene, their state says no). 1: vouched, so the player may ask (O-23, O-35). 2: a
 # moment is open (C), so the companion speaks first. 3: the player has just ASKED
@@ -574,7 +578,7 @@ def build_staged():
     companion_topics, companion_children = companion_wheel(companion_bank, ids)
     children += companion_children
     companion_infos, companion_count = companion_greetings(companion_bank['lines'], ids)
-    follow_quest, follow_perk, following_av = follow_records(ids)   # O-52
+    follow_quest, follow_perk, following_av, follow_pack = follow_records(ids)   # O-52, O-63
     menu_topics, menu_children = menu_wheel(ids)                    # O-53
     children += menu_children
     ids += [(TRY_PERK, 'try perk'), (TRY_UNTIL_AV, 'try-until actor value'),
@@ -600,6 +604,7 @@ def build_staged():
              + glob(LAST_OUTCOME_GLOBAL, 'OvertureLastOutcome', 0.0)
              + glob(FOLLOW_WILLING_GLOBAL, 'OvertureFollowWilling', 0.0))
     blob = m.group('GLOB', globs) + m.group('QUST', quest_blob + companions_quest() + follow_quest)
+    blob += m.group('PACK', follow_pack)
     # The "Follow me" perk stays in the plugin, given to nobody (Follow.GivePerk takes it
     # back from an older save): its choice lives on the menu now (O-53).
     blob += m.group('PERK', ask_perk() + follow_perk + try_perk())
@@ -1086,7 +1091,8 @@ def follow_records(ids):
             raise SystemExit(f'{label}: {iid:08X} is outside the follow lines range 0x950-0x97F')
         ids += [(iid, label), (iid + FOLLOW_TOPIC_OFFSET, label + ' topic')]
     ids += [(FOLLOW_QUEST, 'follow quest'), (FOLLOW_BRANCH, 'follow branch'),
-            (FOLLOW_PERK, 'follow perk'), (FOLLOWING_AV, 'following actor value')]
+            (FOLLOW_PERK, 'follow perk'), (FOLLOWING_AV, 'following actor value'),
+            (FOLLOW_PACKAGE, 'follow package')]
 
     # The branch: DLBR FollowersSayTopics' shape (Rapport's make_dialogue.branch).
     branch = m.field('EDID', m.zstring('OvertureFollowSayTopics'))
@@ -1115,7 +1121,7 @@ def follow_records(ids):
     q += m.field('ALST', struct.pack('<I', 0))
     q += m.field('ALID', m.zstring('Follower'))
     q += m.field('FNAM', struct.pack('<I', 0x00000002))
-    q += m.field('ALPC', struct.pack('<I', VANILLA_FOLLOW_PLAYER_PACKAGE))
+    q += m.field('ALPC', struct.pack('<I', FOLLOW_PACKAGE))
     q += m.field('VTCK', struct.pack('<I', 0))
     q += m.field('ALED', b'')
     quest = m.record('QUST', FOLLOW_QUEST, q) + m.child_group(FOLLOW_QUEST, 10, children)
@@ -1159,7 +1165,47 @@ def follow_records(ids):
     p += m.field('PRKF', b'')
     perk = m.record('PERK', FOLLOW_PERK, p)
 
-    return quest, perk, m.actor_value(FOLLOWING_AV, 'OvertureFollowing')
+    return quest, perk, m.actor_value(FOLLOWING_AV, 'OvertureFollowing'), follow_package()
+
+
+def follow_package():
+    """O-63: the follow alias's package, in the shape vanilla gives a quest follower. FollowPlayer
+    (0002A105, what 0.1.x-0.2.2 put on the alias) is a package TEMPLATE (PKDT type 19): no
+    vanilla alias carries it; every quest follower carries a type-18 package that names it as
+    its template (PKCU) and fills its data. Run directly, it stood a settler 855u away for
+    25 s while it was her current package (Fo4-mcp, 2026-11-08).
+    The model, same role: MinRecruit02CaptiveFollowPlayer (Fallout4.esm 0009C8EA), a rescued
+    captive -- a settler -- following the player. Its fields byte for byte (tools/data, AE),
+    minus its quest's conditions (MinRecruit02's stages, its location alias) and the owner
+    quest they need (QNAM). Its data keeps "Allow Loitering Sandbox?" and "Loiter Hellos &
+    Idles?" off, so a follower does not idle beside a walking player either."""
+    raw = (m.ROOT / 'tools' / 'data' / FOLLOW_PACKAGE_SOURCE).read_bytes()
+    out = b''
+    j = 0
+    template = None
+    loiter = []           # the first two Bool data entries: 0x29 and 0x2D
+    last_anam = None
+    while j < len(raw):
+        sig = raw[j:j + 4]
+        n = struct.unpack_from('<H', raw, j + 4)[0]
+        v = raw[j + 6:j + 6 + n]
+        j += 6 + n
+        if sig in (b'CTDA', b'CIS1', b'CIS2', b'QNAM'):
+            continue
+        if sig == b'EDID':
+            v = m.zstring(FOLLOW_PACKAGE_EDID)
+        elif sig == b'PKDT' and v[4] != 18:
+            raise SystemExit(f'{FOLLOW_PACKAGE_SOURCE}: PKDT type {v[4]}, not 18 (a package)')
+        elif sig == b'PKCU':
+            template = struct.unpack_from('<I', v, 4)[0]
+        elif sig == b'ANAM':
+            last_anam = v.rstrip(b'\0')
+        elif sig == b'CNAM' and last_anam == b'Bool' and len(loiter) < 2:
+            loiter.append(v)
+        out += m.field(sig.decode('ascii'), v)
+    if template != VANILLA_FOLLOW_PLAYER_PACKAGE or loiter != [b'\x00', b'\x00']:
+        raise SystemExit(f'{FOLLOW_PACKAGE_SOURCE}: template {template}, loiter flags {loiter}')
+    return m.record('PACK', FOLLOW_PACKAGE, out)
 
 
 def not_at_proposition():

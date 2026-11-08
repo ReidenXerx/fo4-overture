@@ -1008,3 +1008,26 @@ quieter "carry on with what they are doing", and the Overture choice is gone aft
 - **Open:** his Papyrus log ("Overture follow: <id> follows (...)" and its "stops following" line) says
   whether this was the cause. Idle Life's Busy() could also skip someone whose OvertureFollowing
   (Overture.esp 0x943) is 1; that is General-mods' call.
+
+## O-63 - A follower who stands and watches: the alias carried a package TEMPLATE (fix, 2026-11-08)
+
+kaisercomplete on 0.2.2 (through Watcher): "The settler will stop what they are doing and watch me walk
+away, but they do not follow." So the alias package applies (O-62 was not the cause) and goes nowhere.
+- **Reproduced (Fo4-mcp, AE, 0.2.2, Marcy Long at Sanctuary):** getiscurrentpackage 0002A105 = 1; she
+  drifted from 370u to about 170u, then stood at 800-855u for 18-25 s, did not move while the player ran
+  out to 4281u, and moved at most 100u on a sprint.
+- **Ruled out by measurement:** FollowerState (AV 0x344, checked by every Follow procedure) reads 1 on
+  every actor; setav 1 + evp changed nothing. The player's "loitering" (FollowersScript isPlayerLoitering,
+  which sends FollowPlayer to a sandbox) is not it either: a drawn weapon + evp, and a run, left her put.
+- **Cause (by diff, rule 3):** FollowPlayer is a package TEMPLATE (PKDT type 19). No alias in Fallout4.esm
+  carries it. Every quest follower carries a type-18 package naming it in PKCU and filling its data; the
+  Followers quest's companions carry FollowersCompanionPackage (0002A101). O-52 put the template itself on
+  the alias.
+- **Fix:** OvertureFollowPlayer (PACK 0x94F) = MinRecruit02CaptiveFollowPlayer (0009C8EA, a rescued settler
+  following the player: the same role), its fields byte for byte from AE Fallout4.esm (tools/data), minus
+  its quest's conditions and QNAM. Its data keeps both loitering flags off.
+- **Lesson:** two confident readings (FollowerState, loitering) were wrong before the diff was right.
+  Diff a borrowed record against a vanilla record in the SAME role before shipping.
+- **Proven in game (Fo4-mcp, AE, the 0.2.3 ESP sha256 89677f30, Marcy):** getiscurrentpackage FE..94F = 1;
+  she came from 955u to 536u, kept up with three normal-speed runs (847 -> 378, 344, 252u), and the
+  log ran follows -> "arrived somewhere private" -> "two game hours and nowhere private".

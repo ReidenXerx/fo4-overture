@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3 (2026-11-08)
+
+- Fixed: someone who agreed to follow you stopped and watched you leave instead of coming along.
+  They now follow you, settlers included.
+
 ## 0.2.2 (2026-11-07)
 
 - Fixed: someone who agreed to follow you, settlers especially, could stay put and keep doing what
