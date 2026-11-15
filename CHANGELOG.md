@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4 (2026-11-15)
+
+- Fixed: the installer refused to run inside a collection when Rapport, XDI or AAF was installed
+  but not yet ticked. It now accepts them as soon as they are installed.
+
 ## 0.2.3 (2026-11-08)
 
 - Fixed: someone who agreed to follow you stopped and watched you leave instead of coming along.

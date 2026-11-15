@@ -7,11 +7,22 @@
   <!-- FOMOD standard rule 2: the plugins both managers can see, and refuse the install without.
        Rapport's version (0.2.1+), F4SE and MCM are not visible to a FOMOD: Overture checks Rapport's
        API itself and says so in game; the Nexus Requirements field lists the rest. No game version:
-       Overture is Papyrus only and runs on OG and AE alike. -->
+       Overture is Papyrus only and runs on OG and AE alike.
+       Installed counts (Active OR Inactive): a collection ticks its plugins only at the end, so an
+       "Active" check refused the install there (Ivy Rev 29, 11-15; Rapport's 211c557 is the same fix). -->
   <moduleDependencies operator="And">
-    <fileDependency file="Rapport.esp" state="Active"/>
-    <fileDependency file="XDI.esm" state="Active"/>
-    <fileDependency file="AAF.esm" state="Active"/>
+    <dependencies operator="Or">
+      <fileDependency file="Rapport.esp" state="Active"/>
+      <fileDependency file="Rapport.esp" state="Inactive"/>
+    </dependencies>
+    <dependencies operator="Or">
+      <fileDependency file="XDI.esm" state="Active"/>
+      <fileDependency file="XDI.esm" state="Inactive"/>
+    </dependencies>
+    <dependencies operator="Or">
+      <fileDependency file="AAF.esm" state="Active"/>
+      <fileDependency file="AAF.esm" state="Inactive"/>
+    </dependencies>
   </moduleDependencies>
 
   <requiredInstallFiles>
