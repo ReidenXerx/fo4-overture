@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 (2026-12-03)
+
+- New: an in-game manual for Wiki Framework (F1), with your current MCM values. Nothing changes without it.
+
 ## 0.2.4 (2026-11-15)
 
 - Fixed: the installer refused to run inside a collection when Rapport, XDI or AAF was installed

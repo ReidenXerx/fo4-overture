@@ -105,6 +105,12 @@ $mcm = Join-Path $root 'data\MCM'
 if (-not (Test-Path $mcm)) { throw "No data\MCM. Run tools/make_mcm.py." }
 Copy-Item $mcm $core -Recurse -Force
 
+# The in-game manual for Wiki Framework (Nexus 112143), a soft integration: one json, inert without it.
+$wiki = Join-Path $root 'data\WikiFramework\Overture.json'
+if (-not (Test-Path $wiki)) { throw 'No data\WikiFramework\Overture.json.' }
+New-Item -ItemType Directory -Force (Join-Path $core 'WikiFramework') | Out-Null
+Copy-Item $wiki (Join-Path $core 'WikiFramework') -Force
+
 $voiceOut = Join-Path $core 'Sound\Voice\Overture.esp'
 New-Item -ItemType Directory -Force $voiceOut | Out-Null
 Copy-Item (Join-Path $voice '*') $voiceOut -Recurse -Force

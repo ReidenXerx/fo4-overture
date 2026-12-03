@@ -1,0 +1,202 @@
+{
+  "mod": "Overture",
+  "name": "Overture - Flirt and Romance NPCs and Companions",
+  "version": "0.2.5",
+  "author": "DuduPhudu",
+  "nexus": 109433,
+  "requires": ["Overture.esp"],
+  "pages": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "text": [
+        "# Overture",
+        "A fully voiced conversation where you try to talk someone into intimacy. There are four ways to try, four kinds of people, and the game never tells you who is which.",
+        "",
+        "# Start here",
+        "- [[talking]]: how a conversation opens and how it goes",
+        "- [[ways]]: the four ways to try, and the four kinds of people",
+        "- [[follow]]: \"not here\", and taking someone somewhere quiet",
+        "- [[lovers]]: lovers, jealousy, people who are spoken for",
+        "- [[companions]]: companions have a system of their own",
+        "- [[settings]]: what each MCM option does",
+        "- [[compat]]: Ivy, Heather Casdin and other mods",
+        "- [[help]]: when nothing starts, silent lines, bug reports",
+        "",
+        "> Built on Rapport, which keeps what your words did as the bond between you and runs the scene if you let it. Needs Extended Dialogue Interface and AAF."
+      ]
+    },
+    {
+      "id": "talking",
+      "title": "Talking to someone",
+      "text": [
+        "# Opening it",
+        "Walk up to an adult stranger and press **R**, \"Overture\", beside Talk. A short menu opens:",
+        "- **Try your luck**: the conversation begins",
+        "- **Follow me**: ask someone you've warmed up to come along, see [[follow]]",
+        "- **Just talk** and **Later**",
+        "E stays their own talk: their quest, their shop. Someone who invited you back still opens on E.",
+        "",
+        "# Who you can talk to",
+        "Adult humans and ghouls, once each per game day. Not anyone who has ever been a companion (they have [[companions]] instead), not anyone in combat or busy in a scene of their own, and not a gen-1 or gen-2 synth. Ivy keeps her own route, see [[compat]].",
+        "",
+        "# How it goes",
+        "Pick your words and read how they take it. A line that lands opens the next wheel and brings you closer; a miss ends it for the day. Read them right and pick the right place, and they may say yes.",
+        "- A yes starts a scene: {setting:Overture:bScenes:Switches|On}. Rapport starts the scene; off, a yes is only a yes.",
+        "",
+        "# Every line is spoken",
+        "Both sides are voiced. You speak in one of two voices made for this mod, a woman's and a man's. Every option on the wheel comes in five versions and each conversation picks one, so the same choice doesn't always read or sound the same.",
+        "",
+        "# The narrator",
+        "After each conversation, one line says what your words did and hints at what to try: another way, another day, somewhere private, after dark. It never names their type. It is told by Rapport's Narrator (its \"addon moments\" switch).",
+        "",
+        "# Names for the nameless",
+        "Talk to a Settler or a Drifter and they get a real name, the same one every time you load."
+      ]
+    },
+    {
+      "id": "ways",
+      "title": "Four ways, four kinds",
+      "text": [
+        "# Four ways to try",
+        "- **Offer**: caps, a gift, something material",
+        "- **Charm**: fancy words, patience, a compliment",
+        "- **Blunt**: crude, direct, explicit",
+        "- **Linger**: say little, stay, be present",
+        "",
+        "# Four kinds of people",
+        "Everyone is mercantile, romantic, vulgar or reticent, and each way lands with exactly one of them. The game never says who is which: you learn it from how they answer. Each kind needs a different bond before a yes:",
+        "- Mercantile: {setting:Overture:fBarMercantile:Bars|0.15}",
+        "- Romantic: {setting:Overture:fBarRomantic:Bars|0.25}, and the right moment",
+        "- Vulgar: {setting:Overture:fBarVulgar:Bars|0.08}, the fast lane",
+        "- Reticent: {setting:Overture:fBarReticent:Bars|0.3}; they take days to open up",
+        "",
+        "# The place matters",
+        "In front of more than two people the intimate ways recoil (nothing is lost if they'd have liked it). Someone who would say yes answers \"not here\" until you find somewhere quieter, see [[follow]].",
+        "",
+        "# Not now, not here",
+        "Neither is a no. Ask again later the same day, or find them somewhere quiet, and it picks up at the question.",
+        "",
+        "# Orientation",
+        "Some people are simply not into your sex. No words and no time will change that, and the narrator tells you so, so you stop trying."
+      ]
+    },
+    {
+      "id": "follow",
+      "title": "Follow me",
+      "text": [
+        "# Somewhere quieter",
+        "Someone who says \"not here\" follows you somewhere quieter, and anyone you've warmed up can be asked with **Follow me** on the Overture menu.",
+        "- They keep to their own place: anywhere in their town or settlement, never out of it, and about 60 m in the open.",
+        "- With no private place for two game hours, or if you run off, they head back.",
+        "- Once you're alone they speak first, and the talk opens at the proposition."
+      ]
+    },
+    {
+      "id": "lovers",
+      "title": "Lovers",
+      "text": [
+        "# Becoming lovers",
+        "From a bond of {setting:Overture:fLoverBond:Bars|0.75}, conversations open at the proposition, from the next one after a conversation ends there. With a scene together as well, you are a couple to everyone: other people treat them as taken.",
+        "",
+        "# Jealousy",
+        "Your other lovers notice when you are with someone else.",
+        "- Romantic and reticent lovers are hurt: {setting:Overture:fJealousySting:Jealousy|-0.06} to the bond",
+        "- Vulgar lovers are thrilled: {setting:Overture:fJealousyThrill:Jealousy|0.03}",
+        "- The mercantile shrug",
+        "",
+        "# Spoken for",
+        "Someone married or courting refuses outright at a faithfulness of {setting:Overture:fFaithRefuses:SpokenFor|0.8} or above. Below that, the bar for a yes rises by {setting:Overture:fFaithWeight:SpokenFor|0.4} of their faithfulness."
+      ]
+    },
+    {
+      "id": "companions",
+      "title": "Companions",
+      "text": [
+        "# A system of their own",
+        "Days together, fights survived and their own affinity bring you closer, and a companion who wants you may find a moment to say so. You can ask them for a moment too: \"Ask for a moment\" appears only where the conversation can open.",
+        "It works with any companion built on the game's own companion system, and with Amazing Follower Tweaks. Ivy and Heather Casdin: see [[compat]].",
+        "",
+        "# Wanting",
+        "Wanting builds with every game day on the road together ({setting:Overture:fDesirePerDay:Companions|0.1} a day), and a scene together sates it. Before a yes, a companion needs this much wanting (0 to 1):",
+        "- Mercantile: {setting:Overture:fDesireMercantile:Companions|0.5}",
+        "- Romantic: {setting:Overture:fDesireRomantic:Companions|0.5}",
+        "- Vulgar: {setting:Overture:fDesireVulgar:Companions|0.3}",
+        "- Reticent: {setting:Overture:fDesireReticent:Companions|0.7}",
+        "",
+        "# The bond",
+        "- A day together adds {setting:Overture:fTogetherPerDay:Companions|0.01} (a share of the distance left)",
+        "- Each new level of their own affinity (Friend, Admiration, Confidant, Infatuation) adds {setting:Overture:fThresholdUp:Companions|0.08}, the first time they reach it",
+        "- A fall to Disdain or Hatred costs {setting:Overture:fThresholdDown:Companions|-0.08}, once per fall",
+        "- Romanced by their own romance: the bar is lower by {setting:Overture:fRomancedEase:Companions|0.2}",
+        "- Companions the game gives no romance (X6-88, Deacon, Gage, Old Longfellow) first need their own affinity at {setting:Overture:fAffinityGate:Companions|1} (1 is their top level, 0.75 the one below it)",
+        "",
+        "# Moments",
+        "After a moment is used or passes unused, a companion who still wants you asks again {setting:Overture:fMomentCooldown:Companions|2} game days later."
+      ]
+    },
+    {
+      "id": "settings",
+      "title": "Settings",
+      "text": [
+        "Everything is in MCM > Overture. Changes apply from the next reply; the lover bond, from the next conversation that ends.",
+        "",
+        "# Switches",
+        "- **Approaches** (MCM): talking to someone opens the approach, once a game day. Off: everyone has only their own dialogue.",
+        "- **A yes starts a scene**: {setting:Overture:bScenes:Switches|On}. Off: they say yes and nothing more happens.",
+        "- **Ivy: her fade becomes a scene**: {setting:Overture:bIvyFade:Ivy|On}, see [[compat]]",
+        "",
+        "# What words are worth",
+        "Each moves the bond by a share of the distance left, as every source moves Rapport's bond.",
+        "- The first thing that lands: {setting:Overture:fLandFirst:Words|0.05}",
+        "- The second thing that lands: {setting:Overture:fLandSecond:Words|0.07}",
+        "- Blunt at the wrong person: {setting:Overture:fOffend:Words|-0.04}",
+        "- Crude in public, with someone who would not have liked it anyway: {setting:Overture:fRecoil:Words|-0.06}",
+        "- Asked too soon, answered \"not yet\": {setting:Overture:fNotYet:Words|0.02}",
+        "- Asked the wrong way, refused: {setting:Overture:fRefuse:Words|-0.03}",
+        "",
+        "# The rest",
+        "- How close before a yes, and each kind of person: [[ways]]",
+        "- Lovers, jealousy, spoken for: [[lovers]]",
+        "- Companions: [[companions]]",
+        "",
+        "# Starting and Debug",
+        "- **Start now** (first page): for an alternate start that never finishes the opening, see [[help]]",
+        "- The **Debug** page opens the approach or a yes on the NPC you face, for testing. FORCED skips the checks; REAL goes through the same door as play and says on the HUD what refused."
+      ]
+    },
+    {
+      "id": "compat",
+      "title": "Ivy, Heather and other mods",
+      "text": [
+        "# Ivy",
+        "Her own route (\"Let's make love.\") stays hers on purpose: Overture never opens a conversation with her and never offers her \"Ask for a moment\".",
+        "With **Ivy: her fade becomes a scene** ({setting:Overture:bIvyFade:Ivy|On}) and **A yes starts a scene** ({setting:Overture:bScenes:Switches|On}) both on, her own Favor: Sex fade to black becomes a Rapport scene, then her story carries on.",
+        "",
+        "# Heather Casdin",
+        "Her romance counts, but moments and \"Ask for a moment\" are off for her on purpose: her own content is hers.",
+        "",
+        "# Works with",
+        "- Any companion built on the game's own companion system, and Amazing Follower Tweaks",
+        "- Alternate starts and MS Skip Prewar Sanctuary"
+      ]
+    },
+    {
+      "id": "help",
+      "title": "Troubleshooting",
+      "text": [
+        "# Nothing starts",
+        "Overture waits until you leave Vault 111: no approach and no scene from character creation to the vault door. With an unusual alternate start that never finishes the opening, press MCM > Overture > **Start now** (needs Rapport 0.2.2).",
+        "",
+        "# Silent lines",
+        "Keep the voice files loose: don't pack Overture's Sound\\Voice\\Overture.esp into an archive. Rapport finds a missing recording by looking for the loose file, so packed lines go silent or borrow the wrong voice.",
+        "",
+        "# An older Rapport",
+        "With a Rapport older than 0.2.1, Overture still runs, without names, lovers or the narrator, and says so once.",
+        "",
+        "# Bug reports",
+        "The Bugs tab on Overture's Nexus page, with Rapport.log and, if you have it, Papyrus.0.log."
+      ]
+    }
+  ]
+}
