@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6 (2026-12-20)
+
+- In-game manual: a new Controls page with every key, its controller button and where to rebind it.
+
 ## 0.2.5 (2026-12-03)
 
 - New: an in-game manual for Wiki Framework (F1), with your current MCM values. Nothing changes without it.

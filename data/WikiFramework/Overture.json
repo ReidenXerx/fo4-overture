@@ -1,7 +1,7 @@
 {
   "mod": "Overture",
   "name": "Overture - Flirt and Romance NPCs and Companions",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "author": "DuduPhudu",
   "nexus": 109433,
   "requires": ["Overture.esp"],
@@ -22,6 +22,7 @@
         "- [[settings]]: what each MCM option does",
         "- [[compat]]: Ivy, Heather Casdin and other mods",
         "- [[help]]: when nothing starts, silent lines, bug reports",
+        "- [[controls]]: the keys",
         "",
         "> Built on Rapport, which keeps what your words did as the bond between you and runs the scene if you let it. Needs Extended Dialogue Interface and AAF."
       ]
@@ -196,6 +197,28 @@
         "",
         "# Bug reports",
         "The Bugs tab on Overture's Nexus page, with Rapport.log and, if you have it, Papyrus.0.log."
+      ]
+    },
+    {
+      "id": "controls",
+      "title": "Controls",
+      "text": [
+        "# Keyboard and mouse",
+        "Overture's choices sit on the game's own keys: rebind them in the game's Settings > Controls. The debug hotkeys are set in MCM > Overture > Debug > Hotkeys; until you bind one there, none is set.",
+        "- \"Overture\" on a stranger, and \"Ask for a moment\" on your companion: **R**, the game's Ready Weapon / Reload key, beside Talk",
+        "- Talk, and a reply to someone who invited you back: **E**, the game's Activate key",
+        "- Picking your words: the game's own dialogue keys, as Extended Dialogue Interface shows them",
+        "- Debug, approach the one you face, FORCED: {key:Overture:OvertureApproachForced|not set}",
+        "- Debug, approach the one you face, REAL: {key:Overture:OvertureApproachReal|not set}",
+        "- Debug, straight to a yes, FORCED: {key:Overture:OvertureYesForced|not set}",
+        "- Debug, straight to a yes, REAL: {key:Overture:OvertureYesReal|not set}",
+        "> Face the person you mean when you press a debug key: it picks whoever is a few steps away, near the middle of your view.",
+        "",
+        "# Controller",
+        "- \"Overture\" and \"Ask for a moment\": **X** (Xbox), **Square** (PlayStation)",
+        "- Talk: **A** (Xbox), **Cross** (PlayStation)",
+        "- Picking your words: the same buttons as any conversation",
+        "- The four debug hotkeys are keyboard only. On a controller, use the buttons on MCM > Overture > Debug: face the person, then press one."
       ]
     }
   ]
