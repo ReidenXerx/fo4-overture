@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7 (2026-12-23)
+
+- "Overture" is no longer offered on Ilham: her Talk is her own command box.
+
 ## 0.2.6 (2026-12-20)
 
 - In-game manual: a new Controls page with every key, its controller button and where to rebind it.

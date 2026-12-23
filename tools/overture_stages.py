@@ -171,6 +171,14 @@ TRY_PERK_EDID = 'OvertureTryPerk'
 TRY_FRAGMENT = 'Overture:Fragments:TryPerk'
 TRY_LABEL = 'Overture'
 TRY_UNTIL_AV = 0x01000945        # the game time the R stamp lasts until (Approach.TryYourLuck)
+# 0.2.7 (General-mods, 12-23): actors whose own mod owns their Talk -- Ilham, whose activation
+# IS her command box -- never get "Overture". An empty FLST here; Approach.Hook fills it at
+# load with the bases of the mods that are installed (no master on any of them). IsInList
+# (372, read from Fallout4.exe's condition table) on an actor tests its BASE: vanilla's one
+# use, MQ102's greeting on the speaker, lists NPC_ records (MQ102CryoCorpseList 00052E9B).
+NO_PROMPT_LIST = 0x0100085C
+NO_PROMPT_LIST_EDID = 'OvertureNoPrompt'
+FUNC_IS_IN_LIST = 372
 FOLLOW_WILLING_GLOBAL = 0x01000946   # 1 if they would follow: Approach.Opening decides it
 MENU_PLAYER_TOPIC = 0x01000947   # four, one per slot, 0x947-0x94A
 MENU_NPC_TOPIC = 0x0100094B      # four, 0x94B-0x94E
@@ -582,7 +590,7 @@ def build_staged():
     menu_topics, menu_children = menu_wheel(ids)                    # O-53
     children += menu_children
     ids += [(TRY_PERK, 'try perk'), (TRY_UNTIL_AV, 'try-until actor value'),
-            (FOLLOW_WILLING_GLOBAL, 'follow-willing global')]
+            (FOLLOW_WILLING_GLOBAL, 'follow-willing global'), (NO_PROMPT_LIST, 'no-prompt form list')]
     m.check_unique(ids)
 
     lover_lines = [l for l in bank['lines'] if l.get('kind') == 'lover_greeting']
@@ -605,6 +613,7 @@ def build_staged():
              + glob(FOLLOW_WILLING_GLOBAL, 'OvertureFollowWilling', 0.0))
     blob = m.group('GLOB', globs) + m.group('QUST', quest_blob + companions_quest() + follow_quest)
     blob += m.group('PACK', follow_pack)
+    blob += m.group('FLST', m.record('FLST', NO_PROMPT_LIST, m.field('EDID', m.zstring(NO_PROMPT_LIST_EDID))))
     # The "Follow me" perk stays in the plugin, given to nobody (Follow.GivePerk takes it
     # back from an older save): its choice lives on the menu now (O-53).
     blob += m.group('PERK', ask_perk() + follow_perk + try_perk())
@@ -784,6 +793,7 @@ def try_perk():
             (m.FUNC_GET_VALUE, m.SERVITRON_AV, 1.0, m.CTDA_OP_GE, None),
             (m.FUNC_HAS_KEYWORD, m.KW_ACTOR_TYPE_SYNTH, 0.0, m.CTDA_OP_EQ, None),
             (m.FUNC_IS_CHILD, 0, 0.0, m.CTDA_OP_EQ, None),
+            (FUNC_IS_IN_LIST, NO_PROMPT_LIST, 0.0, m.CTDA_OP_EQ, None),   # 0.2.7: not Ilham
             (m.FUNC_GET_PLAYER_TEAMMATE, 0, 0.0, m.CTDA_OP_EQ | m.CTDA_OR, None),
             (m.FUNC_GET_VALUE, m.SERVITRON_AV, 1.0, m.CTDA_OP_GE, None),
             (m.FUNC_GET_IN_FACTION, m.FACTION_HAS_BEEN_COMPANION, 0.0, m.CTDA_OP_EQ | m.CTDA_OR, None),

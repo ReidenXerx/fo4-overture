@@ -1,7 +1,7 @@
 {
   "mod": "Overture",
   "name": "Overture - Flirt and Romance NPCs and Companions",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "author": "DuduPhudu",
   "nexus": 109433,
   "requires": ["Overture.esp"],

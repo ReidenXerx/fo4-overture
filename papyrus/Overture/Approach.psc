@@ -117,6 +117,11 @@ Int Property OUTCOME_MENU_TALK = 17 AutoReadOnly
 ; OvertureTryUntil: the game time an "Overture" choice on the prompt lasts until. The
 ; greeting needs it (or an invitation), so a plain E is always the NPC's own talk.
 Int Property TRY_UNTIL_AV_ID = 0x00000945 AutoReadOnly
+; 0.2.7: OvertureNoPrompt, the FLST "Overture" is never offered on (TryPerk's IsInList), and
+; the one base it holds: Ilham (Ilham.esp 000809, General-mods), whose activation IS her
+; own command box -- a scripted Activate opened it and held Papyrus until answered (12-23).
+Int Property NO_PROMPT_LIST_ID = 0x0000085C AutoReadOnly
+Int Property ILHAM_NPC_ID = 0x00000809 AutoReadOnly
 ; O-60: Overture:Servitrons' mark, 1 a woman, 2 a man, 0 not a Servitron or never offered.
 Int Property SERVITRON_AV_ID = 0x00000870 AutoReadOnly
 ; O-60: the persona a Servitron speaks with (owner, 2026-10-08: "Vulgar").
@@ -377,6 +382,7 @@ EndEvent
 
 Function Hook()
 	Self.RegisterForRemoteEvent(Game.GetPlayer(), "OnPlayerLoadGame")
+	Self.FillNoPrompt()
 	; Overture:Dev (the F4MCP verbs) hooks itself only from its own OnQuestInit,
 	; which never runs in a save where this quest was already running before
 	; Dev.pex existed -- the owner's save: F4MCP listed no "approach" verb at all
@@ -801,6 +807,26 @@ Bool Function EndedOnMenu(Conversation c)
 	Return c.outcome >= OUTCOME_FOLLOW_AGREE && c.outcome <= OUTCOME_MENU_TALK
 EndFunction
 
+; 0.2.7: rebuilt on every load from the mods installed now, so an uninstalled one leaves
+; nothing behind and no plugin of theirs is ever a master.
+Function FillNoPrompt()
+	FormList keepOut = Self.NoPromptList()
+	If keepOut == None
+		Return
+	EndIf
+	keepOut.Revert()
+	If Game.IsPluginInstalled("Ilham.esp")
+		Form ilham = Game.GetFormFromFile(ILHAM_NPC_ID, "Ilham.esp")
+		If ilham != None
+			keepOut.AddForm(ilham)
+		EndIf
+	EndIf
+EndFunction
+
+FormList Function NoPromptList()
+	Return Game.GetFormFromFile(NO_PROMPT_LIST_ID, "Overture.esp") as FormList
+EndFunction
+
 ; O-53: "Overture" on the prompt (Overture:Fragments:TryPerk). Stamped, then activated
 ; as a talk is -- Activate(player, False), the one scripted activation seen to open a
 ; greeting that Requires Player Activation (F4MCP's talk verb, O-7's verification) --
@@ -827,6 +853,10 @@ EndFunction
 ; the activation is all that is left. Moments.Ask asks the same.
 String Function CannotTalk(Actor akWho)
 	Actor player = Game.GetPlayer()
+	FormList keepOut = Self.NoPromptList()
+	If keepOut != None && keepOut.HasForm(akWho.GetActorBase() as Form)
+		Return "their own mod keeps them out of Overture (OvertureNoPrompt)"
+	EndIf
 	If player.IsSneaking()
 		Debug.Notification("Overture: stand up first.")
 		Return "the player is sneaking (an activation would pickpocket)"

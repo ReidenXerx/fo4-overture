@@ -61,7 +61,8 @@ TOPIC_BASE = 0x01000810   # one DIAL per register
 #   0x850-0x8FF  the companion module (tools/overture_stages.py has each id). 0x851, Desire,
 #                is PUBLISHED: fo4-anatomy reads it (companions/README.md). Never renumber.
 #                0x850, 0x852 and 0x854 stay reserved for the variants not built (B's Trust and
-#                Devotion, A's mirror); 0x859 and 0x85C-0x85F are unused.
+#                Devotion, A's mirror); 0x859 is the AskPerk, 0x85C the no-prompt FLST
+#                (0.2.7); 0x85D-0x85F are unused.
 #   0x900-0x90B  the player's lines, stages 1-3 (their versions to 0x93B, PLAYER_VARIANT_BASE)
 #   0x940-0x9BF  O-52 "Follow me" (overture_stages.FOLLOW_*): quest 0x940, branch 0x941, perk
 #                0x942, OvertureFollowing 0x943, package OvertureFollowPlayer 0x94F (O-63); lines
